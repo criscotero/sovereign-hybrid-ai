@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/audit-event.schema.json",
+  "title": "AuditEvent",
+  "description": "Append-only, content-free event. There is deliberately NO free-text field: only ids, hashes and codes, so sensitive text cannot leak into audit logs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "scope", "actor", "kind", "objectId", "outcome", "occurredAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "eventId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "actor": { "$ref": "common.schema.json#/$defs/actorRef" },
+    "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_.]{2,63}$" },
+    "objectId": { "$ref": "common.schema.json#/$defs/id" },
+    "outcome": { "enum": ["success", "denied", "failed", "cancelled"] },
+    "reasonCode": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,63}$" },
+    "previousStatus": { "type": "string", "pattern": "^[a-z_]{2,32}$" },
+    "newStatus": { "type": "string", "pattern": "^[a-z_]{2,32}$" },
+    "beforeHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "afterHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "previousEventHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "inferenceSource": { "enum": ["ON_DEVICE", "IN_CLOUD", "RULE_BASED", "UNAVAILABLE"] },
+    "correlationId": { "$ref": "common.schema.json#/$defs/id" },
+    "occurredAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

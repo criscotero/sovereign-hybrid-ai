@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/evidence-span.schema.json",
+  "title": "EvidenceSpan",
+  "description": "Exact quoted range inside a fragment. Integrity rule: fragment.text[range] == quote and sha256(quote) == quoteHash, and sourceVersion matches the source's current version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "spanId", "sourceId", "sourceVersion", "fragmentId", "range", "quote", "quoteHash"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "spanId": { "$ref": "common.schema.json#/$defs/id" },
+    "sourceId": { "$ref": "common.schema.json#/$defs/id" },
+    "sourceVersion": { "type": "integer", "minimum": 1 },
+    "fragmentId": { "$ref": "common.schema.json#/$defs/id" },
+    "range": { "$ref": "common.schema.json#/$defs/textRange" },
+    "quote": { "type": "string", "minLength": 1, "maxLength": 5000 },
+    "quoteHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "boundingBox": { "$ref": "common.schema.json#/$defs/boundingBox" }
+  }
+}

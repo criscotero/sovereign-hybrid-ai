@@ -1,0 +1,16 @@
+From: Priya Shah <priya@quarry-lane-dental.example>
+To: Alex Moreno <alex@northbeam.example>
+Subject: Hosting migration date
+Date: Nov 26, 2026 08:57
+
+Hi Alex,
+
+Per our call yesterday, we will complete the hosting migration by Dec 12, 2026.
+That gives us time to send the patient newsletter first.
+Please avoid any downtime on Saturdays; that is our busiest day.
+
+Kind regards,
+Priya
+
+--
+SAMPLE - fictional company, synthetic demo data

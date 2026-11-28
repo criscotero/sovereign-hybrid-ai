@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/claim.schema.json",
+  "title": "Claim",
+  "description": "A structured assertion. 'kind' says WHAT KIND of statement it is; 'certainty' says how far it is trusted. A citation establishes provenance, not truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "claimId", "scope", "kind", "statement", "evidence", "origin", "certainty", "status", "createdAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "claimId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "kind": {
+      "description": "quoted_fact: verbatim source text. extracted_statement: normalised from source text. third_party_assertion: someone in the source asserts it. inference: derived by a model or rule. hypothesis: speculative. system_observation: observed by the system itself (e.g. Jira state).",
+      "enum": ["quoted_fact", "extracted_statement", "third_party_assertion", "inference", "hypothesis", "system_observation"]
+    },
+    "predicate": { "enum": ["entity", "date", "amount", "commitment", "condition", "decision", "skill", "dependency", "other"] },
+    "statement": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "normalizedValue": { "type": "string", "maxLength": 512 },
+    "eventTime": { "type": "string", "maxLength": 64, "description": "ISO-8601 date/datetime the claim is ABOUT (not capture/import time). Relative dates must stay unresolved until confirmed." },
+    "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidenceRef" }, "maxItems": 64 },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
+    "certainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": { "enum": ["unverified", "user_confirmed", "disputed", "contradicted", "unsupported"] },
+        "uncertainty": { "type": "array", "items": { "type": "string", "maxLength": 500 }, "maxItems": 16 }
+      }
+    },
+    "status": { "enum": ["draft", "accepted", "rejected", "stale"] },
+    "sensitivity": { "$ref": "common.schema.json#/$defs/sensitivity" },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["quoted_fact", "extracted_statement", "third_party_assertion"] } } },
+      "then": { "properties": { "evidence": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "origin": { "enum": ["on_device_model", "cloud_model", "rule_based"] } } },
+      "then": { "properties": { "certainty": { "properties": { "label": { "not": { "const": "user_confirmed" } } } } } },
+      "description": "Machine output can never self-certify; only a user action produces user_confirmed (and that changes origin semantics via a new revision)."
+    }
+  ]
+}

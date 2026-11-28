@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/common.schema.json",
+  "title": "Altamira Context OS — common definitions",
+  "$defs": {
+    "schemaVersion": {
+      "description": "Semantic version of the contract. Readers accept any 1.x.y; a major bump requires an explicit migration.",
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "id": {
+      "description": "Opaque, immutable identifier. Never reused after deletion.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "scope": {
+      "description": "Data-isolation boundary. Personal device vaults and organisation sites/tenants never share a scope (CORE-14).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["personal_device", "atlassian_site", "tenant_workspace"] },
+        "id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "sensitivity": {
+      "description": "Classification. 'unknown' MUST be treated as review_required by policy engines (CORE-07).",
+      "enum": ["public", "internal", "personal", "sensitive", "unknown"]
+    },
+    "origin": {
+      "description": "What produced a record. document_text = text read directly from a file (PDF text layer, DOCX, plain text), not recognised from pixels. Only the runtime that actually executed may be named (e.g. on_device_model only when the SDK reported on-device inference).",
+      "enum": ["user", "ocr", "document_text", "rule_based", "on_device_model", "cloud_model", "jira", "confluence", "system"]
+    },
+    "actorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["user", "system", "agent"] },
+        "id": { "$ref": "#/$defs/id" }
+      }
+    },
+    "textRange": {
+      "description": "Half-open [start, end) range in UTF-16 code units of the referenced fragment text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "boundingBox": {
+      "description": "Region in the ORIGINAL image, normalised to [0,1] after EXIF rotation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "right", "bottom"],
+      "properties": {
+        "left": { "type": "number", "minimum": 0, "maximum": 1 },
+        "top": { "type": "number", "minimum": 0, "maximum": 1 },
+        "right": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bottom": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "sourceVersion", "spanId"],
+      "properties": {
+        "sourceId": { "$ref": "#/$defs/id" },
+        "sourceVersion": { "type": "integer", "minimum": 1 },
+        "spanId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy"],
+      "properties": {
+        "policy": { "enum": ["until_user_deletes", "until_source_deleted", "fixed_days", "session_only"] },
+        "days": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

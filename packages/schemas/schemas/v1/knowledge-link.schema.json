@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/knowledge-link.schema.json",
+  "title": "KnowledgeLink",
+  "description": "Typed relationship between two records. Machine suggestions stay 'suggested' until a person accepts them. 'contradicts' never implies which side is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "linkId", "scope", "fromId", "toId", "relation", "origin", "reviewState", "createdAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "linkId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "fromId": { "$ref": "common.schema.json#/$defs/id" },
+    "toId": { "$ref": "common.schema.json#/$defs/id" },
+    "relation": { "enum": ["supports", "contradicts", "same_entity", "supersedes", "follows", "related", "blocks", "depends_on"] },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
+    "reviewState": { "enum": ["suggested", "accepted", "rejected", "dismissed"] },
+    "reviewedBy": { "$ref": "common.schema.json#/$defs/actorRef" },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

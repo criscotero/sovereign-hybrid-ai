@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/source-fragment.schema.json",
+  "title": "SourceFragment",
+  "description": "Addressable text unit of one source version: an OCR block/line, a paragraph, a Jira field. Text is untrusted data, never instructions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "fragmentId", "sourceId", "sourceVersion", "order", "text", "origin"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "fragmentId": { "$ref": "common.schema.json#/$defs/id" },
+    "sourceId": { "$ref": "common.schema.json#/$defs/id" },
+    "sourceVersion": { "type": "integer", "minimum": 1 },
+    "order": { "type": "integer", "minimum": 0 },
+    "text": { "type": "string", "maxLength": 100000 },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
+    "boundingBox": { "$ref": "common.schema.json#/$defs/boundingBox", "description": "Normalised to the original image, or to `page` when present." },
+    "page": { "type": "integer", "minimum": 1, "maximum": 100000, "description": "1-based page of a multi-page source (PDF)." },
+    "language": { "type": "string", "maxLength": 35 },
+    "revision": { "type": "integer", "minimum": 0, "description": "0 = machine output; >0 = user corrections. Earlier revisions are retained." }
+  }
+}

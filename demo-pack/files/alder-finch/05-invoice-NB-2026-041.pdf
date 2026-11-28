@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1070 >>
+stream
+BT
+/F2 22 Tf 1 0 0 1 72 720 Tm (INVOICE) Tj
+/F1 8 Tf 1 0 0 1 72 692 Tm (SAMPLE - fictional company, synthetic demo data) Tj
+/F1 10 Tf 1 0 0 1 72 672 Tm (Northbeam Studio LLC · billing@northbeam.example · Tax ID 00-0000000) Tj
+/F1 11 Tf 1 0 0 1 72 650 Tm (Invoice number: NB-2026-041) Tj
+/F1 11 Tf 1 0 0 1 72 633 Tm (Invoice date: Nov 18, 2026) Tj
+/F2 11 Tf 1 0 0 1 72 616 Tm (Due date: Dec 18, 2026) Tj
+/F1 11 Tf 1 0 0 1 72 599 Tm (Payment terms: Net 30) Tj
+/F2 11 Tf 1 0 0 1 72 576 Tm (Client: Alder & Finch Interiors) Tj
+/F1 11 Tf 1 0 0 1 72 559 Tm (Bill to: Attn. Maya Okafor, Accounts Payable) Tj
+/F2 11 Tf 1 0 0 1 72 536 Tm (Description Qty Amount) Tj
+/F1 11 Tf 1 0 0 1 72 519 Tm (Website redesign SOW-2026-017, 50% at signature 1 $7,250.00) Tj
+/F1 11 Tf 1 0 0 1 72 502 Tm (Discount $0.00) Tj
+/F1 11 Tf 1 0 0 1 72 479 Tm (Subtotal: $7,250.00) Tj
+/F1 11 Tf 1 0 0 1 72 462 Tm (Sales tax: $0.00) Tj
+/F2 13 Tf 1 0 0 1 72 445 Tm (Amount due: $7,250.00 USD) Tj
+/F1 10 Tf 1 0 0 1 72 420 Tm (Please reference NB-2026-041 on your payment. Thank you for your business.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000001436 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1572
+%%EOF

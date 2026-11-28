@@ -1,0 +1,55 @@
+[
+  {
+    "name": "key-order",
+    "value": {
+      "b": 1,
+      "a": [
+        true,
+        null,
+        "x"
+      ]
+    },
+    "canonical": "{\"a\":[true,null,\"x\"],\"b\":1}",
+    "sha256": "54a65415ad370228851a1da4b31b6fd42dc58b19a50d35cae759325f7388ce64"
+  },
+  {
+    "name": "nested",
+    "value": {
+      "z": {
+        "y": {
+          "x": "deep"
+        }
+      },
+      "a": []
+    },
+    "canonical": "{\"a\":[],\"z\":{\"y\":{\"x\":\"deep\"}}}",
+    "sha256": "cb70ed0082990d9672407bdb1ce304fc483404fb4bd5caaf14ef2a68c9aeae30"
+  },
+  {
+    "name": "unicode-and-escapes",
+    "value": {
+      "text": "Café — \"quoted\"\n\ttab ✓ 😀",
+      "ctl": "\u0001"
+    },
+    "canonical": "{\"ctl\":\"\\u0001\",\"text\":\"Café — \\\"quoted\\\"\\n\\ttab ✓ 😀\"}",
+    "sha256": "6aee79da60e3b09e58c7035a807d94a265053a9464e311260100b6c7e5807507"
+  },
+  {
+    "name": "disclosure-payload",
+    "value": {
+      "task": "Summarise the refund commitments and list contradictions. Cite only the aliases provided.",
+      "excerpts": [
+        {
+          "alias": "S01",
+          "text": "[ORG_1] Support: We will refund 129.00 USD within 15 days of 2026-10-01."
+        },
+        {
+          "alias": "S02",
+          "text": "[ORG_1] Support: Refunds are processed within 30 business days."
+        }
+      ]
+    },
+    "canonical": "{\"excerpts\":[{\"alias\":\"S01\",\"text\":\"[ORG_1] Support: We will refund 129.00 USD within 15 days of 2026-10-01.\"},{\"alias\":\"S02\",\"text\":\"[ORG_1] Support: Refunds are processed within 30 business days.\"}],\"task\":\"Summarise the refund commitments and list contradictions. Cite only the aliases provided.\"}",
+    "sha256": "8677c3d2807c38820c8e3efd4c295ff50bd24fabe820c7617e65a422d3c4af2e"
+  }
+]

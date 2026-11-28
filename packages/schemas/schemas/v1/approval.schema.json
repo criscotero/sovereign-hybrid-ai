@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/approval.schema.json",
+  "title": "Approval",
+  "description": "Bounded authorization for exactly one subject and exact parameters. Invalid if parametersHash differs from the subject's current hash, if expired, or (singleUse) if already consumed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "approvalId", "subjectKind", "subjectId", "parametersHash", "approvedBy", "approvedAt", "expiresAt", "singleUse"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "approvalId": { "$ref": "common.schema.json#/$defs/id" },
+    "subjectKind": { "enum": ["disclosure", "action_proposal"] },
+    "subjectId": { "$ref": "common.schema.json#/$defs/id" },
+    "parametersHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "approvedBy": { "$ref": "common.schema.json#/$defs/actorRef" },
+    "approvedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "expiresAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "singleUse": { "type": "boolean" },
+    "consumedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "revokedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

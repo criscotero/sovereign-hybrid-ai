@@ -1,0 +1,172 @@
+/*
+ * SOVEREIGN design tokens on the Altamira Enterprise system.
+ * Brand colours come from altamiratechlabs.com: navy #003050 for structure and action, orange #c95a14
+ * as a signature only. Product conventions come from Settld: Inter + JetBrains Mono, tabular
+ * figures, hairlines over shadows, tone = colour + icon + word.
+ *
+ * No web fonts are fetched: SOVEREIGN makes no network request it does not disclose,
+ * so the stacks prefer a locally installed Inter / JetBrains Mono and fall back to the system UI.
+ */
+:root {
+  color-scheme: light;
+
+  /* Neutrals: Altamira paper on a navy-tinted grey canvas (altamiratechlabs.com --bg / --line) */
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafb;
+  --color-surface-sunken: #e9eef2;
+  --color-border: rgb(0 40 64 / 0.12);
+  --color-border-strong: rgb(0 40 64 / 0.24);
+  --color-divider: rgb(0 40 64 / 0.07);
+  --color-ink: #002840;
+  --color-text: #1b3a52;
+  --color-text-muted: #46596a;
+  --color-text-subtle: #7a8b99;
+
+  /* Structure: the Altamira navy gradient carries the brand across the top of every screen */
+  --color-chrome: radial-gradient(140% 220% at 85% 0%, #0a4a73 0%, #003050 45%, #002840 100%);
+  --color-chrome-text: #f4f6f8;
+  --color-chrome-muted: #a9bccb;
+  --color-chrome-line: rgb(244 246 248 / 0.10);
+  --color-chrome-border: rgb(244 246 248 / 0.16);
+  --color-chrome-shadow: 0 1px 0 rgb(0 26 44 / 0.25), 0 6px 20px -10px rgb(0 26 44 / 0.45);
+  --color-brand-bg: rgb(244 246 248 / 0.08);
+  --color-brand-fg: #f39a5e;
+  --color-brand-border: rgb(244 246 248 / 0.18);
+  --color-statusbar-bg: #eaf1f6;
+  --color-statusbar-line: rgb(0 48 80 / 0.10);
+  --grad-brand: linear-gradient(90deg, #003050 0%, #0a4a73 55%, #d35f17 100%);
+  --grad-action: linear-gradient(180deg, #0a4a73 0%, #003050 100%);
+  --color-status-online: #1f9d6b;
+  --color-status-offline: #d99a00;
+
+  /* Action: Altamira navy. Orange is the brand signature only (mark, active tab, eyebrows), never a status. */
+  --color-accent: #003050;
+  --color-accent-hover: #002840;
+  --color-accent-soft: #eaf1f6;
+  --color-accent-ring: rgb(11 74 119 / 0.25);
+  --color-accent-on-chrome: #f39a5e;
+  --color-on-accent: #ffffff;
+  --color-signature: #a84a0f;
+  --color-link: #0b4a77;
+
+  /* Semantic tones: one meaning per colour; warn is amber-yellow so it never reads as the brand orange */
+  --tone-neutral-bg: #f3f6f8; --tone-neutral-fg: #2c4558; --tone-neutral-line: rgb(0 40 64 / 0.14); --tone-neutral-dot: #7a8b99;
+  --tone-info-bg: #edf4f9;    --tone-info-fg: #0b4a77;    --tone-info-line: #c9dceb;    --tone-info-dot: #2f7dbd;
+  --tone-good-bg: #ebf7f1;    --tone-good-fg: #0d6544;    --tone-good-line: #bfe4d2;    --tone-good-dot: #1f9d6b;
+  --tone-warn-bg: #fff8e5;    --tone-warn-fg: #7d5200;    --tone-warn-line: #f0dc9c;    --tone-warn-dot: #d99a00;
+  --tone-bad-bg: #fdf1f0;     --tone-bad-fg: #a3201a;     --tone-bad-line: #f2c9c5;     --tone-bad-dot: #d92d20;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-highlight: #d92d20;
+
+  /* Typography */
+  --font-sans: "Inter", "InterVariable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.875rem;   /* 14 */
+  --text-base: 0.9375rem;/* 15 */
+  --text-lg: 1.0625rem;  /* 17 */
+  --text-xl: 1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.015em;
+  --tracking-caps: 0.07em;
+
+  /* Space (4px grid) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* Shape & elevation: hairlines over shadows */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgb(0 26 44 / 0.05);
+  --shadow-card: 0 1px 2px rgb(0 26 44 / 0.04), 0 2px 8px rgb(0 26 44 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(0 26 44 / 0.08), 0 1px 2px rgb(0 26 44 / 0.04);
+  --shadow-md: 0 2px 6px rgb(0 26 44 / 0.06), 0 16px 32px -12px rgb(0 26 44 / 0.16);
+  --ring: 0 0 0 3px var(--color-accent-ring);
+
+  /* Layout & control sizes */
+  --container: 1120px;
+  --gutter: 24px;
+  --header-h: 56px;
+  --control-h: 36px;
+  --control-h-sm: 30px;
+
+  /* Motion: short and only where it clarifies state */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 16px; }
+}
+
+/*
+ * Dark theme: same roles, recalibrated for contrast; chrome stays the darkest layer.
+ * `data-theme` is always set on <html> before first paint (index.html): the user's choice, or the
+ * system preference when they chose "System".
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Altamira night: navy-ink canvas, navy surfaces, mist text (--navy-ink / --muted-on-dark) */
+  --color-bg: #001a2c;
+  --color-surface: #03253b;
+  --color-surface-muted: #062a42;
+  --color-surface-sunken: #001f33;
+  --color-border: rgb(244 246 248 / 0.10);
+  --color-border-strong: rgb(244 246 248 / 0.18);
+  --color-divider: rgb(244 246 248 / 0.06);
+  --color-ink: #f4f6f8;
+  --color-text: #d6e0e8;
+  --color-text-muted: #a9bccb;
+  --color-text-subtle: #6f8799;
+
+  --color-chrome: rgb(0 21 36 / 0.92);
+  --color-chrome-text: #f4f6f8;
+  --color-chrome-muted: #a9bccb;
+  --color-chrome-line: rgb(244 246 248 / 0.08);
+  --color-chrome-border: rgb(244 246 248 / 0.14);
+  --color-chrome-shadow: 0 1px 0 rgb(244 246 248 / 0.08);
+  --color-brand-bg: radial-gradient(120% 90% at 85% 0%, #0a4a73 0%, #003050 60%);
+  --color-brand-fg: #f39a5e;
+  --color-brand-border: rgb(244 246 248 / 0.14);
+  --color-statusbar-bg: #03253b;
+  --color-statusbar-line: rgb(244 246 248 / 0.08);
+  --grad-brand: linear-gradient(90deg, #2f7dbd 0%, #8fc1e6 55%, #f39a5e 100%);
+  --grad-action: linear-gradient(180deg, #a7d0ee 0%, #8fc1e6 100%);
+  --color-status-online: #5fd3a2;
+  --color-status-offline: #f2c14e;
+
+  --color-accent: #8fc1e6;
+  --color-accent-hover: #acd2ee;
+  --color-accent-soft: rgb(143 193 230 / 0.12);
+  --color-accent-ring: rgb(143 193 230 / 0.32);
+  --color-accent-on-chrome: #f39a5e;
+  --color-on-accent: #001a2c;
+  --color-signature: #f39a5e;
+  --color-link: #8fc1e6;
+
+  --tone-neutral-bg: rgb(169 188 203 / 0.08); --tone-neutral-fg: #c7d4de; --tone-neutral-line: rgb(169 188 203 / 0.22); --tone-neutral-dot: #a9bccb;
+  --tone-info-bg: rgb(47 125 189 / 0.14);  --tone-info-fg: #9fcaee; --tone-info-line: rgb(47 125 189 / 0.36); --tone-info-dot: #5aa2dc;
+  --tone-good-bg: rgb(31 157 107 / 0.14);  --tone-good-fg: #7fdcb6; --tone-good-line: rgb(31 157 107 / 0.36); --tone-good-dot: #5fd3a2;
+  --tone-warn-bg: rgb(217 154 0 / 0.14);   --tone-warn-fg: #f2c86a; --tone-warn-line: rgb(217 154 0 / 0.36);  --tone-warn-dot: #f2c14e;
+  --tone-bad-bg: rgb(217 45 32 / 0.14);    --tone-bad-fg: #fca5a0; --tone-bad-line: rgb(217 45 32 / 0.38);   --tone-bad-dot: #f97066;
+  --color-danger: #f97066;
+  --color-danger-hover: #fca5a0;
+  --color-highlight: #ff7a6b;
+
+  --shadow-xs: none;
+  --shadow-card: none;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 16px 32px -12px rgb(0 0 0 / 0.55);
+}

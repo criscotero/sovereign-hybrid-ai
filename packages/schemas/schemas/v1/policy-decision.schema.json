@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/policy-decision.schema.json",
+  "title": "PolicyDecision",
+  "description": "Output of a deterministic policy evaluation (AIRLOCK / GHOST). Never produced by a language model alone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "decision", "reasonCode", "policyVersion", "evaluatedAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "decision": { "enum": ["allow", "deny", "review_required", "mask"] },
+    "reasonCode": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,63}$" },
+    "policyVersion": { "type": "string", "maxLength": 64 },
+    "subjectId": { "$ref": "common.schema.json#/$defs/id" },
+    "evaluatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

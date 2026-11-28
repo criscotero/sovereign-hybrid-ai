@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/source.schema.json",
+  "title": "Source",
+  "description": "An original artifact (screenshot, Jira issue, Confluence page...). Identity is stable; content changes create a new version. Deleted sources become tombstones and cannot back citations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceId", "scope", "originKind", "version", "contentHash", "importedAt", "sensitivity", "status"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "sourceId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "originKind": { "enum": ["screenshot", "image_file", "text_file", "pdf_file", "docx_file", "user_note", "jira_issue", "confluence_page"], "description": "How the original arrived. pdf_file covers text-layer and scanned PDFs; docx_file is an Office Open XML word-processing document." },
+    "version": { "type": "integer", "minimum": 1 },
+    "contentHash": { "$ref": "common.schema.json#/$defs/sha256", "description": "SHA-256 of original bytes. Used for dedupe/version alignment, NOT a proof of authenticity." },
+    "mediaType": { "type": "string", "maxLength": 128 },
+    "externalRef": { "type": "string", "maxLength": 512, "description": "Provider locator (e.g. Jira issue key or page id). Untrusted for local sources." },
+    "title": { "type": "string", "maxLength": 512 },
+    "importedAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "capturedAt": { "$ref": "common.schema.json#/$defs/timestamp", "description": "Claimed capture time from metadata; untrusted." },
+    "sensitivity": { "$ref": "common.schema.json#/$defs/sensitivity" },
+    "status": { "enum": ["active", "tombstoned"] },
+    "retention": { "$ref": "common.schema.json#/$defs/retention" }
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Set the theme before first paint (no flash). A UI preference only; no vault data. -->
+    <script>
+      (function () {
+        var pref = "system";
+        try { pref = localStorage.getItem("sovereign-theme") || "system"; } catch (e) {}
+        var dark = pref === "dark" || (pref !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <title>SOVEREIGN — local evidence vault</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

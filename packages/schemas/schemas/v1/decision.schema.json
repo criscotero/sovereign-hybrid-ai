@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/decision.schema.json",
+  "title": "Decision",
+  "description": "Record of a decision with rationale, alternatives and evidence. Versions are preserved; a new decision supersedes rather than overwrites.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "decisionId", "scope", "title", "status", "evidence", "origin", "createdAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "decisionId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "rationale": { "type": "string", "maxLength": 5000 },
+    "alternatives": { "type": "array", "items": { "type": "string", "maxLength": 1000 }, "maxItems": 20 },
+    "status": { "enum": ["proposed", "accepted", "superseded", "rejected", "needs_review"] },
+    "effectiveAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "supersedes": { "$ref": "common.schema.json#/$defs/id" },
+    "authority": { "$ref": "common.schema.json#/$defs/actorRef" },
+    "evidence": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/evidenceRef" }, "minItems": 1 },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

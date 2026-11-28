@@ -1,0 +1,40 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+.externalNativeBuild/
+.cxx/
+
+# Secrets — never commit
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+appcheck-debug-token*
+
+# Forge
+.forge/
+apps/sovereign-web/public/ocr/
+apps/sovereign-web/public/pdfjs/
+
+# Firebase CLI (project-specific / cache)
+.firebaserc
+.firebase/
+firebase-debug.log

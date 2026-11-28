@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.altamira.dev/context-os/v1/disclosure-request.schema.json",
+  "title": "DisclosureRequest",
+  "description": "Envelope for data leaving a privacy boundary. payloadHash = sha256(canonicalJson(payload)). The transmitted body MUST be exactly the payload. Original values behind aliases never appear here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "disclosureId", "scope", "destination", "purpose", "payload", "redactions", "payloadHash", "createdAt", "expiresAt", "state"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "disclosureId": { "$ref": "common.schema.json#/$defs/id" },
+    "scope": { "$ref": "common.schema.json#/$defs/scope" },
+    "destination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "inferenceMode"],
+      "properties": {
+        "provider": { "enum": ["firebase_ai_logic"] },
+        "model": { "type": "string", "maxLength": 128 },
+        "inferenceMode": { "const": "ONLY_IN_CLOUD" }
+      }
+    },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "excerpts"],
+      "properties": {
+        "task": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "excerpts": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["alias", "text"],
+            "properties": {
+              "alias": { "type": "string", "pattern": "^S[0-9]{2,3}$" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 4000 }
+            }
+          }
+        }
+      }
+    },
+    "redactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "placeholder"],
+        "properties": {
+          "category": { "enum": ["email", "phone", "card_number", "account_number", "url", "person_name", "address", "identifier", "other"] },
+          "placeholder": { "type": "string", "pattern": "^\\[[A-Z_]+_[0-9]+\\]$" }
+        }
+      }
+    },
+    "residualRiskNotes": { "type": "array", "items": { "type": "string", "maxLength": 500 }, "maxItems": 20 },
+    "payloadHash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "policyVersion": { "type": "string", "maxLength": 64 },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "expiresAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "state": { "enum": ["created", "previewed", "awaiting_approval", "approved", "sent", "responded", "validated", "denied", "expired", "failed", "cancelled"] }
+  }
+}
