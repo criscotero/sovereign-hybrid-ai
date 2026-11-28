@@ -7,7 +7,7 @@ SOVEREIGN helps consultants find the commitments they made to each client, verif
 | | |
 |---|---|
 | **Live demo** | https://altamira-sovereign.web.app (Chrome desktop, no sign-in, fictional data only) |
-| **Demo video (2:50)** | <VIDEO_URL> |
+| **Demo video (2:25)** | https://www.youtube.com/watch?v=gs75s5TsPZ4 |
 | **Judging walkthrough** | [3 minutes, below](#judging-walkthrough-3-minutes) |
 
 ![One audit report, two deadlines](docs/media/conflicting-dates.png)
